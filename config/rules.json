@@ -1,0 +1,120 @@
+[
+  {
+    "id": "missing-spdx",
+    "title": "Missing SPDX License Identifier",
+    "severity": "low",
+    "description": "The Solidity file does not declare an SPDX license identifier.",
+    "guidance": "Add a clear SPDX license header at the top of the file.",
+    "type": "missing_spdx"
+  },
+  {
+    "id": "outdated-pragma",
+    "title": "Outdated Solidity Pragma",
+    "severity": "medium",
+    "description": "The Solidity pragma is older than the default minimum review target.",
+    "guidance": "Review whether the contract should be upgraded to a newer compiler version such as 0.8.20 or later.",
+    "type": "outdated_pragma",
+    "minimum_version": "0.8.20"
+  },
+  {
+    "id": "tx-origin-usage",
+    "title": "tx.origin Usage",
+    "severity": "high",
+    "description": "Using tx.origin for authorization can introduce phishing and call-chain risks.",
+    "guidance": "Use msg.sender-based authorization or explicit role checks instead of tx.origin.",
+    "type": "presence",
+    "pattern": "\\btx\\.origin\\b"
+  },
+  {
+    "id": "delegatecall-usage",
+    "title": "delegatecall Usage",
+    "severity": "high",
+    "description": "delegatecall changes execution context and requires careful review.",
+    "guidance": "Review delegatecall usage carefully and confirm the target is trusted and immutable where required.",
+    "type": "presence",
+    "pattern": "\\.delegatecall\\s*\\("
+  },
+  {
+    "id": "selfdestruct-usage",
+    "title": "selfdestruct Usage",
+    "severity": "high",
+    "description": "selfdestruct is dangerous and has changed semantics across EVM upgrades.",
+    "guidance": "Avoid selfdestruct unless there is a very specific reviewed reason to keep it.",
+    "type": "presence",
+    "pattern": "\\bselfdestruct\\s*\\("
+  },
+  {
+    "id": "low-level-call-usage",
+    "title": "Low-Level Call Usage",
+    "severity": "medium",
+    "description": "Low-level calls need careful success handling and target validation.",
+    "guidance": "Review low-level calls for reentrancy, return-value checks, and target trust assumptions.",
+    "type": "presence",
+    "pattern": "\\.call\\s*\\("
+  },
+  {
+    "id": "assembly-block",
+    "title": "Inline Assembly Usage",
+    "severity": "medium",
+    "description": "Inline assembly can bypass Solidity safety features.",
+    "guidance": "Confirm the assembly block is necessary and reviewed carefully.",
+    "type": "presence",
+    "pattern": "\\bassembly\\s*\\{"
+  },
+  {
+    "id": "block-timestamp",
+    "title": "block.timestamp Usage",
+    "severity": "low",
+    "description": "Timestamp-dependent logic can be influenced within normal miner or validator bounds.",
+    "guidance": "Review whether the logic tolerates timestamp variance safely.",
+    "type": "presence",
+    "pattern": "\\bblock\\.timestamp\\b"
+  },
+  {
+    "id": "block-number",
+    "title": "block.number Usage",
+    "severity": "low",
+    "description": "Block-number-dependent logic should be reviewed for chain-specific behavior.",
+    "guidance": "Confirm the logic behaves as expected across networks and reorganizations.",
+    "type": "presence",
+    "pattern": "\\bblock\\.number\\b"
+  },
+  {
+    "id": "owner-controls",
+    "title": "Owner-Controlled Privileges",
+    "severity": "info",
+    "description": "The contract appears to include owner-controlled permissions.",
+    "guidance": "Document privileged actions clearly for operators and users.",
+    "type": "presence",
+    "pattern": "\\bonlyOwner\\b|\\bOwnable\\b"
+  },
+  {
+    "id": "pause-controls",
+    "title": "Pause Controls",
+    "severity": "info",
+    "description": "The contract appears to include pausing or emergency stop controls.",
+    "guidance": "Document who can pause and under what operational conditions.",
+    "type": "presence",
+    "pattern": "\\bpause\\b|\\bunpause\\b|\\bPausable\\b",
+    "flags": ["ignorecase"]
+  },
+  {
+    "id": "compliance-controls",
+    "title": "Whitelist Or Blacklist Controls",
+    "severity": "info",
+    "description": "The contract appears to include compliance-related allowlist or denylist controls.",
+    "guidance": "Document how these controls are governed and disclosed to users.",
+    "type": "presence",
+    "pattern": "\\bblacklist\\b|\\bwhitelist\\b|\\bkyc\\b|\\bsanction\\b",
+    "flags": ["ignorecase"]
+  },
+  {
+    "id": "upgrade-controls",
+    "title": "Upgrade Controls",
+    "severity": "medium",
+    "description": "The contract appears to include upgrade-related hooks or admin flows.",
+    "guidance": "Review upgrade permissions and communicate upgrade governance clearly.",
+    "type": "presence",
+    "pattern": "\\bupgradeTo\\b|\\bupgradeToAndCall\\b|\\bproxyAdmin\\b|\\bUUPS\\b"
+  }
+]

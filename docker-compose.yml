@@ -1,0 +1,20 @@
+services:
+  compliance-scanner-api:
+    build: .
+    container_name: blockchain-compliance-scanner
+    env_file:
+      - .env
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: blockchain-compliance-scanner-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - compliance-scanner-api

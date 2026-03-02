@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blockchain-compliance-scanner-config
+data:
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  LOG_LEVEL: "INFO"
+  RULES_PATH: "config/rules.json"
+  DEFAULT_OUTPUT_DIRECTORY: "data/reports"
+  MAX_FILES_PER_SCAN: "200"
+  MAX_SOURCE_BYTES: "500000"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blockchain-compliance-scanner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: blockchain-compliance-scanner
+  template:
+    metadata:
+      labels:
+        app: blockchain-compliance-scanner
+    spec:
+      containers:
+        - name: blockchain-compliance-scanner
+          image: sanjaysudagani/blockchain-compliance-scanner:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: blockchain-compliance-scanner-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blockchain-compliance-scanner
+spec:
+  selector:
+    app: blockchain-compliance-scanner
+  ports:
+    - port: 8000
+      targetPort: 8000
